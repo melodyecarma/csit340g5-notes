@@ -28,6 +28,14 @@ function Notes() {
       localStorage.setItem('notes', JSON.stringify(notes))
     }, [notes])
 
+    useEffect(() => {
+      const Id = setTimeout(() => {
+        localStorage.setItem('draft', JSON.stringify(form))
+        console.log('draft saved', form.title)
+      }, 1000)
+      return () => clearTimeout(Id)
+    }, [form])
+
     function handleFormChange(e) {
       const { name, value } = e.target
       setForm({ ...form, [name]: value })
